@@ -1,0 +1,1579 @@
+
+<!DOCTYPE html>
+<html lang="lo" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ລາວດີເລີດ (Lao De Lert) — ບັດເຕີມເງິນ ແພັກເກດອິນເຕີເນັດ &amp; ເຕີມເກມ</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Noto Sans Lao & Plus Jakarta Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson-main: #dc2626;
+      --crimson-dark: #991b1b;
+      --crimson-deep: #7f1d1d;
+      --bg-tint: #fff5f5;
+    }
+
+    body {
+      font-family: 'Noto Sans Lao', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-tint);
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbar for clean horizontal pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth marquee announcement animation */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Crisp card hover & active elevation */
+    .store-card {
+      background: #ffffff;
+      border: 1px solid #fee2e2;
+      box-shadow: 0 4px 14px -4px rgba(185, 28, 28, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .store-card:hover {
+      border-color: #f87171;
+      box-shadow: 0 10px 22px -6px rgba(220, 38, 38, 0.16);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 bg-[#FFF5F5] text-slate-900">
+
+  <!-- Sticky Top App Header (Matches Reference Screenshot Structure in Crimson Red) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-red-100 shadow-xs">
+    <div class="max-w-xl mx-auto px-3.5 h-14 flex items-center justify-between gap-2">
+      <!-- Left: Store Logo & Bold Crimson Brand Name -->
+      <a href="#top" onclick="navigateBottomTab('home')" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#DC2626] via-[#B91C1C] to-[#7F1D1D] text-white font-black text-base flex items-center justify-center shadow-sm">
+          ລ
+        </div>
+        <div class="leading-tight">
+          <span class="block text-lg font-black text-[#B91C1C] tracking-tight">
+            ລາວດີເລີດ
+          </span>
+          <span class="block text-[10px] font-bold text-slate-400">
+            LAO DE LERT
+          </span>
+        </div>
+      </a>
+
+      <!-- Right: QR & Contact Trigger + Cart Pill Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="openQrModal('payment')"
+          class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#B91C1C] border border-red-200 text-xs font-extrabold transition cursor-pointer"
+        >
+          QR &amp; ຕິດຕໍ່
+        </button>
+
+        <button
+          type="button"
+          onclick="openCart()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#991B1B] hover:opacity-95 text-white text-xs font-extrabold shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span>ກະຕ່າ</span>
+          <span id="headerCartBadge" class="px-1.5 py-0.5 rounded-full bg-white text-[#B91C1C] text-[11px] font-black leading-none">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main id="top" class="max-w-xl mx-auto px-3.5 pt-3 space-y-5">
+
+    <!-- Announcement Pill Bar (Red "ປະກາດ" Pill + Scrolling Service Notice) -->
+    <div class="bg-white rounded-full p-1.5 pr-3 border border-red-100 shadow-xs flex items-center gap-2.5 overflow-hidden">
+      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#DC2626] to-[#991B1B] text-white text-xs font-extrabold shrink-0 shadow-2xs">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+        </svg>
+        <span>ປະກາດ</span>
+      </span>
+      <div class="overflow-hidden flex-1 text-xs font-bold text-slate-700">
+        <div class="marquee-track">
+          <span class="mr-8">ຍິນດີໃຫ້ບໍລິການ • ຮ້ານ ລາວດີເລີດ ເຕີມເກມ, ບັດເຕີມເງິນ &amp; ແພັກເກດເນັດ 24 ຊົ່ວໂມງ — ວ່ອງໄວ ປອດໄພ ເຂົ້າທັນທີ</span>
+          <span class="mr-8">ຍິນດີໃຫ້ບໍລິການ • ຮ້ານ ລາວດີເລີດ ເຕີມເກມ, ບັດເຕີມເງິນ &amp; ແພັກເກດເນັດ 24 ຊົ່ວໂມງ — ວ່ອງໄວ ປອດໄພ ເຂົ້າທັນທີ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step-by-Step Banner Card ("ວິທີສັ່ງຊື້ & ຊຳລະເງິນງ່າຍໆ 4 ຂັ້ນຕອນ") -->
+    <section class="rounded-2xl bg-gradient-to-br from-[#991B1B] via-[#DC2626] to-[#7F1D1D] p-4 sm:p-5 text-white shadow-md relative overflow-hidden">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-amber-200 text-[10px] font-extrabold">
+            LAO DE LERT • ບໍລິການມືອາຊີບ
+          </span>
+          <h1 class="text-base sm:text-lg font-black tracking-tight mt-0.5">
+            ວິທີສັ່ງຊື້ &amp; ຊຳລະເງິນງ່າຍໆ 4 ຂັ້ນຕອນ
+          </h1>
+        </div>
+        <button
+          type="button"
+          onclick="openQrModal('payment')"
+          class="px-3 py-1.5 rounded-xl bg-white text-[#B91C1C] text-[11px] font-black shadow-xs hover:bg-red-50 transition shrink-0 cursor-pointer"
+        >
+          ສະແກນ QR
+        </button>
+      </div>
+
+      <!-- 4 Mini Step Cards -->
+      <div class="grid grid-cols-4 gap-2">
+        <div class="bg-white rounded-xl p-2 text-center text-slate-900 shadow-xs flex flex-col items-center justify-between">
+          <span class="w-5 h-5 rounded-full bg-[#DC2626] text-white text-[11px] font-black flex items-center justify-center">
+            1
+          </span>
+          <span class="text-base my-1">🛒</span>
+          <span class="text-[10px] font-extrabold leading-tight text-slate-800">ເລືອກແພັກເກດ</span>
+        </div>
+
+        <div class="bg-white rounded-xl p-2 text-center text-slate-900 shadow-xs flex flex-col items-center justify-between">
+          <span class="w-5 h-5 rounded-full bg-[#DC2626] text-white text-[11px] font-black flex items-center justify-center">
+            2
+          </span>
+          <span class="text-base my-1">🆔</span>
+          <span class="text-[10px] font-extrabold leading-tight text-slate-800">ໃສ່ໄອດີ/ເບີໂທ</span>
+        </div>
+
+        <div class="bg-white rounded-xl p-2 text-center text-slate-900 shadow-xs flex flex-col items-center justify-between">
+          <span class="w-5 h-5 rounded-full bg-[#DC2626] text-white text-[11px] font-black flex items-center justify-center">
+            3
+          </span>
+          <span class="text-base my-1">💳</span>
+          <span class="text-[10px] font-extrabold leading-tight text-slate-800">ສະແກນ QR ຊຳລະ</span>
+        </div>
+
+        <div class="bg-white rounded-xl p-2 text-center text-slate-900 shadow-xs flex flex-col items-center justify-between">
+          <span class="w-5 h-5 rounded-full bg-[#DC2626] text-white text-[11px] font-black flex items-center justify-center">
+            4
+          </span>
+          <span class="text-base my-1">📩</span>
+          <span class="text-[10px] font-extrabold leading-tight text-slate-800">ສົ່ງບິນ WA/FB</span>
+        </div>
+      </div>
+
+      <!-- Clear Input Requirement Reminder Bar -->
+      <div class="mt-3 pt-2.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold text-red-50">
+        <span>🎮 ໃຊ້ໄອດີ(ເຕີມເກມ)</span>
+        <span>•</span>
+        <span>📱 ໃຊ້ເບີໂທ(ເຕີມບັດ,ເຕີມເນັດ)</span>
+      </div>
+    </section>
+
+    <!-- Live Search Input & Category Filter Pills -->
+    <section class="space-y-2.5">
+      <div class="relative">
+        <input
+          id="searchInput"
+          type="text"
+          oninput="handleSearch(this.value)"
+          placeholder="ຄົ້ນຫາບັດ, ແພັກເກດເນັດ, Free Fire, MLBB..."
+          class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-red-200 text-sm text-slate-900 placeholder-slate-400 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#DC2626] focus:border-[#DC2626] transition"
+        />
+        <svg class="w-4 h-4 text-[#DC2626] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+        <button
+          id="clearSearchBtn"
+          type="button"
+          onclick="clearSearch()"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400 hover:text-[#DC2626] cursor-pointer"
+          aria-label="ລ້າງການຄົ້ນຫາ"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Horizontal Category Filter Pills -->
+      <div id="categoryFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </section>
+
+    <!-- Recommended Quick Shortcut Grid (Matches Screenshot's "ເຕີມເກມແນະນຳ / RECOMMENDED" Section) -->
+    <section id="recommendedSection" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="border-l-4 border-[#DC2626] pl-2.5">
+          <h2 class="text-base sm:text-lg font-black text-slate-900 leading-tight">
+            ເຕີມເກມ &amp; ບໍລິການແນະນຳ
+          </h2>
+          <span class="block text-[10px] font-extrabold tracking-wider text-[#DC2626] uppercase">
+            RECOMMENDED • ລາວດີເລີດ
+          </span>
+        </div>
+        <button
+          type="button"
+          onclick="selectCategory('ທັງໝົດ')"
+          class="text-xs font-extrabold text-[#B91C1C] hover:underline cursor-pointer"
+        >
+          ເບິ່ງທັງໝົດ &gt;
+        </button>
+      </div>
+
+      <!-- 3-Column Quick Category Tile Cards -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <button
+          type="button"
+          onclick="openMenuPackages('Free Fire')"
+          class="store-card rounded-2xl p-2.5 flex flex-col items-center text-center cursor-pointer"
+        >
+          <div class="w-full aspect-square rounded-xl bg-gradient-to-br from-[#DC2626] via-orange-500 to-amber-500 text-white flex flex-col items-center justify-center p-2 relative overflow-hidden">
+            <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-white text-[#B91C1C] text-[9px] font-black">
+              UID
+            </span>
+            <span class="text-2xl">🔥</span>
+            <span class="text-xs font-black mt-1">FREE FIRE</span>
+            <span class="text-[9px] font-bold text-amber-100">19 ແພັກເກດ</span>
+          </div>
+          <span class="mt-1.5 text-xs font-extrabold text-slate-900">Free Fire</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openMenuPackages('MLBB')"
+          class="store-card rounded-2xl p-2.5 flex flex-col items-center text-center cursor-pointer"
+        >
+          <div class="w-full aspect-square rounded-xl bg-gradient-to-br from-[#991B1B] via-[#DC2626] to-rose-500 text-white flex flex-col items-center justify-center p-2 relative overflow-hidden">
+            <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-white text-[#B91C1C] text-[9px] font-black">
+              UID
+            </span>
+            <span class="text-2xl">💎</span>
+            <span class="text-xs font-black mt-1">MLBB</span>
+            <span class="text-[9px] font-bold text-red-100">29 ແພັກເກດ</span>
+          </div>
+          <span class="mt-1.5 text-xs font-extrabold text-slate-900">Mobile Legends</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openMenuPackages('ບັດເຕີມເງິນ')"
+          class="store-card rounded-2xl p-2.5 flex flex-col items-center text-center cursor-pointer"
+        >
+          <div class="w-full aspect-square rounded-xl bg-gradient-to-br from-[#7F1D1D] via-[#B91C1C] to-amber-600 text-white flex flex-col items-center justify-center p-2 relative overflow-hidden">
+            <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-white text-[#B91C1C] text-[9px] font-black">
+              ຫຼຸດລາຄາ
+            </span>
+            <span class="text-2xl">💳</span>
+            <span class="text-xs font-black mt-1">ບັດເຕີມເງິນ</span>
+            <span class="text-[9px] font-bold text-amber-100">ຫຼັກ 9 &amp; ຫຼັກ 5</span>
+          </div>
+          <span class="mt-1.5 text-xs font-extrabold text-slate-900">ບັດເຕີມເງິນ</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openMenuPackages('ເນັດ ຫຼັກ 9')"
+          class="store-card rounded-2xl p-2.5 flex flex-col items-center text-center cursor-pointer"
+        >
+          <div class="w-full aspect-square rounded-xl bg-gradient-to-br from-orange-600 to-[#DC2626] text-white flex flex-col items-center justify-center p-2 relative overflow-hidden">
+            <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[9px] font-extrabold">
+              ຫຼັກ 9
+            </span>
+            <span class="text-lg font-black lowercase">unitel</span>
+            <span class="text-[10px] font-bold text-orange-100 mt-0.5">36 ແພັກເກດ</span>
+          </div>
+          <span class="mt-1.5 text-xs font-extrabold text-slate-900">ເນັດ ຫຼັກ 9</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openMenuPackages('ເນັດ ຫຼັກ 5')"
+          class="store-card rounded-2xl p-2.5 flex flex-col items-center text-center cursor-pointer"
+        >
+          <div class="w-full aspect-square rounded-xl bg-gradient-to-br from-red-700 to-rose-600 text-white flex flex-col items-center justify-center p-2 relative overflow-hidden">
+            <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[9px] font-extrabold">
+              ຫຼັກ 5
+            </span>
+            <span class="text-base font-black">LTC</span>
+            <span class="text-[10px] font-bold text-red-100 mt-0.5">32 ແພັກເກດ</span>
+          </div>
+          <span class="mt-1.5 text-xs font-extrabold text-slate-900">ເນັດ ຫຼັກ 5</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openMenuPackages('ເນັດ ຫຼັກ 7')"
+          class="store-card rounded-2xl p-2.5 flex flex-col items-center text-center cursor-pointer"
+        >
+          <div class="w-full aspect-square rounded-xl bg-gradient-to-br from-amber-500 to-[#B91C1C] text-white flex flex-col items-center justify-center p-2 relative overflow-hidden">
+            <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[9px] font-extrabold">
+              ຫຼັກ 7
+            </span>
+            <span class="text-base font-black">TPLUS</span>
+            <span class="text-[10px] font-bold text-amber-100 mt-0.5">24 ແພັກເກດ</span>
+          </div>
+          <span class="mt-1.5 text-xs font-extrabold text-slate-900">ເນັດ ຫຼັກ 7</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Search Results Container (Visible Only When User Types a Search Query) -->
+    <section id="catalogContainer" class="hidden space-y-6"></section>
+
+    <!-- Empty Search State -->
+    <div id="emptySearchState" class="hidden store-card rounded-2xl p-8 text-center space-y-2.5">
+      <p class="text-sm font-black text-slate-900">ບໍ່ພົບລາຍການທີ່ຄົ້ນຫາ</p>
+      <p class="text-xs text-slate-500">ລອງຄົ້ນຫາດ້ວຍຄຳອື່ນ ຫຼື ກົດສະແດງທັງໝົດ</p>
+      <button
+        type="button"
+        onclick="resetAllFilters()"
+        class="px-4 py-2 rounded-xl bg-[#DC2626] text-white text-xs font-extrabold cursor-pointer"
+      >
+        ສະແດງທັງໝົດ
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar (Matches Reference Screenshot 5-Tab Bar in Crimson Red) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-red-100 shadow-[0_-4px_18px_rgba(127,29,29,0.08)]">
+    <div class="max-w-xl mx-auto grid grid-cols-5 h-16">
+      <button
+        type="button"
+        id="bnav-home"
+        onclick="navigateBottomTab('home')"
+        class="bnav-item flex flex-col items-center justify-center gap-0.5 text-[#DC2626] font-extrabold text-[11px] cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span>ໜ້າຫຼັກ</span>
+      </button>
+
+      <button
+        type="button"
+        id="bnav-games"
+        onclick="navigateBottomTab('games')"
+        class="bnav-item flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-[#DC2626] font-bold text-[11px] cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+        </svg>
+        <span>ເຕີມເກມ</span>
+      </button>
+
+      <button
+        type="button"
+        id="bnav-telco"
+        onclick="navigateBottomTab('telco')"
+        class="bnav-item flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-[#DC2626] font-bold text-[11px] cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+        </svg>
+        <span>ເຕີມເນັດ/ບັດ</span>
+      </button>
+
+      <button
+        type="button"
+        id="bnav-qr"
+        onclick="openQrModal('payment')"
+        class="bnav-item flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-[#DC2626] font-bold text-[11px] cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 7h4v4H7V7zm6 0h4v4h-4V7zM7 13h4v4H7v-4zm6 4h4v-4h-4v4z" />
+        </svg>
+        <span>QR ຊຳລະ</span>
+      </button>
+
+      <button
+        type="button"
+        id="bnav-contact"
+        onclick="navigateBottomTab('contact')"
+        class="bnav-item flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-[#DC2626] font-bold text-[11px] cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+        <span>ຕິດຕໍ່</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cartOverlay" onclick="closeCart()" class="fixed inset-0 z-50 bg-slate-950/60 hidden"></div>
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#FFF5F5] shadow-2xl translate-x-full transition-transform duration-300 flex flex-col border-l border-red-200"
+    aria-label="ກະຕ່າສິນຄ້າ"
+  >
+    <!-- Cart Header -->
+    <div class="px-5 py-4 bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#7F1D1D] text-white flex items-center justify-between shrink-0">
+      <div>
+        <h2 class="text-base sm:text-lg font-black">ກະຕ່າ — ລາວດີເລີດ</h2>
+        <p class="text-xs text-red-100">ກວດສອບລາຍການ ແລະ ປ້ອນຂໍ້ມູນຜູ້ຮັບ</p>
+      </div>
+      <button
+        type="button"
+        onclick="closeCart()"
+        class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center transition cursor-pointer"
+        aria-label="ປິດກະຕ່າ"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Cart Line Items -->
+    <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+
+    <!-- Cart Footer: Recipient Field, Total & Copyable Summary -->
+    <div class="p-4 bg-white border-t border-red-100 space-y-3 shrink-0">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-extrabold text-slate-600">ຍອດລວມທັງໝົດ:</span>
+        <span id="cartTotalValue" class="text-xl font-black text-[#DC2626]">0 ກີບ</span>
+      </div>
+
+      <!-- Adaptive Recipient Field (Game UID and/or Phone Number) -->
+      <div class="p-3 rounded-xl bg-red-50/70 border border-red-100 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <label id="recipientFieldLabel" for="recipientInput" class="text-xs font-extrabold text-slate-800">
+            ໃຊ້ເບີໂທ(ເຕີມບັດ,ເຕີມເນັດ) / ໃຊ້ໄອດີ(ເຕີມເກມ)
+          </label>
+          <span id="recipientFieldBadge" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-100 text-[#991B1B]">
+            ຂໍ້ມູນຜູ້ຮັບ
+          </span>
+        </div>
+        <input
+          id="recipientInput"
+          type="text"
+          oninput="handleRecipientInput(this.value)"
+          placeholder="ປ້ອນໄອດີເກມ (UID) ຫຼື ເບີໂທລະສັບ..."
+          class="w-full px-3 py-2 rounded-lg bg-white border border-red-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#DC2626]"
+        />
+      </div>
+
+      <div>
+        <label for="orderSummaryTextarea" class="block text-xs font-extrabold text-slate-700 mb-1">
+          ລາຍການສັ່ງຊື້ (ສຳລັບຄັດລອກສົ່ງຮ້ານ)
+        </label>
+        <textarea
+          id="orderSummaryTextarea"
+          rows="4"
+          readonly
+          class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 leading-relaxed focus:outline-none"
+        ></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onclick="copyOrderSummary()"
+          class="py-2.5 px-3 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-extrabold shadow-xs transition cursor-pointer"
+        >
+          📋 ຄັດລອກລາຍການສັ່ງຊື້
+        </button>
+        <button
+          type="button"
+          onclick="openQrModal('payment')"
+          class="py-2.5 px-3 rounded-xl bg-[#7F1D1D] hover:bg-[#991B1B] text-white text-xs font-extrabold shadow-xs transition cursor-pointer"
+        >
+          💳 ສະແກນ QR ຊຳລະ
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <a
+          href="https://wa.me/message/C4I2RDW46C3YH1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold text-center transition"
+        >
+          WhatsApp ↗
+        </a>
+        <a
+          href="https://m.me/61591124842145?hash=bnRgW09-ZPKta3re&source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-2 px-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold text-center transition"
+        >
+          Messenger ↗
+        </a>
+        <button
+          type="button"
+          onclick="clearCart()"
+          class="py-2 px-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-[#DC2626] text-xs font-extrabold transition cursor-pointer"
+        >
+          ລ້າງກະຕ່າ
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Scannable QR Code Modal (Payment, WhatsApp & Messenger) -->
+  <div id="qrModal" onclick="closeQrModal()" class="fixed inset-0 z-50 bg-slate-950/65 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-sm w-full p-5 border border-red-200 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-red-100 pb-3">
+        <div>
+          <span class="block text-[11px] font-extrabold text-[#DC2626]">ລາວດີເລີດ (Lao De Lert)</span>
+          <h3 id="qrModalHeading" class="text-base font-black text-slate-900">ຮູບສະແກນຄິວອາຊຳລະເງິນ</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeQrModal()"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center cursor-pointer"
+          aria-label="ປິດ"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- 3 QR Mode Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 bg-red-50 p-1 rounded-2xl border border-red-100">
+        <button
+          type="button"
+          id="qrTab-payment"
+          onclick="switchQrTab('payment')"
+          class="py-2 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer"
+        >
+          QR ຊຳລະເງິນ
+        </button>
+        <button
+          type="button"
+          id="qrTab-whatsapp"
+          onclick="switchQrTab('whatsapp')"
+          class="py-2 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer"
+        >
+          QR ວອດແອັບ
+        </button>
+        <button
+          type="button"
+          id="qrTab-messenger"
+          onclick="switchQrTab('messenger')"
+          class="py-2 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer"
+        >
+          QR ເມເຊັນເຈີ
+        </button>
+      </div>
+
+      <!-- Active Cart Total Banner inside Modal -->
+      <div id="qrModalAmountBanner" class="hidden py-2 px-3 rounded-xl bg-red-50 border border-red-200 text-xs font-extrabold text-slate-800 text-center">
+        ຍອດລວມໃນກະຕ່າ: <span id="qrModalAmountText" class="text-[#DC2626] font-black">0 ກີບ</span>
+      </div>
+
+      <!-- QR Image Stage -->
+      <div id="qrModalBody" class="bg-[#FFF5F5] rounded-2xl p-4 border border-red-100 flex flex-col items-center justify-center min-h-[230px] text-center space-y-2.5"></div>
+
+      <!-- Action Links -->
+      <div class="grid grid-cols-2 gap-2">
+        <a
+          id="qrModalExternalBtn"
+          href="https://i.ibb.co/Ps9h8fzr/IMG-20261122-223652.jpg"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-2.5 px-3 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-extrabold text-center transition"
+        >
+          ເປີດລິ້ງ ↗
+        </a>
+        <button
+          type="button"
+          onclick="copyQrModalLink()"
+          class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition cursor-pointer"
+        >
+          ຄັດລອກລິ້ງ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
+
+  <!-- Interactive Menu Package Modal (Opens Packages Only When a Menu is Clicked) -->
+  <div id="menuPackagesModal" onclick="closeMenuPackagesModal()" class="fixed inset-0 z-50 bg-slate-950/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="event.stopPropagation()" class="bg-[#FFF5F5] rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[86vh] flex flex-col border border-red-200 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#7F1D1D] text-white flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <span id="menuModalBadge" class="inline-block px-2 py-0.5 rounded-md bg-white/15 text-amber-200 text-[10px] font-extrabold mb-0.5">
+            ແພັກເກດທີ່ເລືອກ
+          </span>
+          <h3 id="menuModalTitle" class="text-base sm:text-lg font-black leading-tight">
+            ລາຍການແພັກເກດ
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeMenuPackagesModal()"
+          class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center transition cursor-pointer shrink-0"
+          aria-label="ປິດໜ້າต่างແພັກເກດ"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Package List Body -->
+      <div id="menuModalBody" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+      <!-- Modal Footer -->
+      <div class="p-3.5 bg-white border-t border-red-100 flex items-center justify-between gap-2 shrink-0">
+        <span id="menuModalCount" class="text-xs font-extrabold text-slate-600">0 ລາຍການ</span>
+        <button
+          type="button"
+          onclick="closeMenuPackagesModal(); openCart();"
+          class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-extrabold shadow-xs transition cursor-pointer"
+        >
+          ເປີດເບິ່ງກະຕ່າ 🛒
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Exact Original Catalog Data (All 8 Groups & Every Single Item & Price)
+     */
+    const CATALOG_GROUPS = [
+      {
+        id: 'g-card-9',
+        filterKey: 'ບັດເຕີມເງິນ',
+        title: '1. ບັດເຕີມເງິນ ຫຼັກ 9',
+        subtitle: 'Unitel Prepaid Card • ຫຼຸດລາຄາທຸກໃບ',
+        isGame: false,
+        items: [
+          { id: 'c9-1', name: 'ບັດ 10,000 ກີບ - ຈ່າຍ 9,000 ກີບ (ຫຼຸດ 1,000 ກີບ)', price: 9000 },
+          { id: 'c9-2', name: 'ບັດ 20,000 ກີບ - ຈ່າຍ 18,000 ກີບ (ຫຼຸດ 2,000 ກີບ)', price: 18000 },
+          { id: 'c9-3', name: 'ບັດ 50,000 ກີບ - ຈ່າຍ 45,000 ກີບ (ຫຼຸດ 5,000 ກີບ)', price: 45000 },
+          { id: 'c9-4', name: 'ບັດ 95,000 ກີບ - ຈ່າຍ 86,000 ກີບ (ຫຼຸດ 9,000 ກີບ)', price: 86000 },
+          { id: 'c9-5', name: 'ບັດ 150,000 ກີບ - ຈ່າຍ 135,000 ກີບ (ຫຼຸດ 15,000 ກີບ)', price: 135000 },
+        ],
+      },
+      {
+        id: 'g-card-5',
+        filterKey: 'ບັດເຕີມເງິນ',
+        title: '2. ບັດເຕີມເງິນ ຫຼັກ 5',
+        subtitle: 'Lao Telecom Prepaid Card • ຫຼຸດລາຄາທຸກໃບ',
+        isGame: false,
+        items: [
+          { id: 'c5-1', name: 'ບັດ 10,000 ກີບ - ຈ່າຍ 9,000 ກີບ (ຫຼຸດ 1,000 ກີບ)', price: 9000 },
+          { id: 'c5-2', name: 'ບັດ 20,000 ກີບ - ຈ່າຍ 18,000 ກີບ (ຫຼຸດ 2,000 ກີບ)', price: 18000 },
+          { id: 'c5-3', name: 'ບັດ 50,000 ກີບ - ຈ່າຍ 45,000 ກີບ (ຫຼຸດ 5,000 ກີບ)', price: 45000 },
+          { id: 'c5-4', name: 'ບັດ 95,000 ກີບ - ຈ່າຍ 86,000 ກີບ (ຫຼຸດ 9,000 ກີບ)', price: 86000 },
+          { id: 'c5-5', name: 'ບັດ 150,000 ກີບ - ຈ່າຍ 135,000 ກີບ (ຫຼຸດ 15,000 ກີບ)', price: 135000 },
+        ],
+      },
+      {
+        id: 'g-net-9',
+        filterKey: 'ເນັດ ຫຼັກ 9',
+        title: '3. ແພັກເກດອິນເຕີເນັດ ຫຼັກ 9 (Unitel)',
+        subtitle: 'UNITEL DATA PACKAGES',
+        isGame: false,
+        items: [
+          { id: 'n9-1', name: '1GB (3 ວັນ)', price: 2700 },
+          { id: 'n9-2', name: '1GB (1 ວັນ - Bundle data & game MLBB)', price: 4500 },
+          { id: 'n9-3', name: '4.5GB (3 ວັນ)', price: 9000 },
+          { id: 'n9-4', name: '3GB (7 ວັນ)', price: 9000 },
+          { id: 'n9-5', name: '2.5GB (7 ວັນ - Bundle data & game MLBB)', price: 9000 },
+          { id: 'n9-6', name: '5GB (7 ວັນ - Bundle data & game MLBB)', price: 13500 },
+          { id: 'n9-7', name: '8GB (10 ວັນ)', price: 22500 },
+          { id: 'n9-8', name: '5GB (7 ວັນ - Bundle data & game MLBB)', price: 22500 },
+          { id: 'n9-9', name: '7GB (7 ວັນ)', price: 22500 },
+          { id: 'n9-10', name: '10GB (10 ວັນ)', price: 31500 },
+          { id: 'n9-11', name: '15GB (15 ວັນ)', price: 36000 },
+          { id: 'n9-12', name: '10GB (30 ວັນ - Bundle data & Office 365)', price: 40500 },
+          { id: 'n9-13', name: '15GB (30 ວັນ)', price: 45000 },
+          { id: 'n9-14', name: '15GB (30 ວັນ - Esport)', price: 49500 },
+          { id: 'n9-15', name: '20GB (30 ວັນ)', price: 54000 },
+          { id: 'n9-16', name: '30GB (30 ວັນ)', price: 67500 },
+          { id: 'n9-17', name: '30GB (30 ວັນ - Esport)', price: 72000 },
+          { id: 'n9-18', name: '30GB (30 ວັນ + Unlimited YouTube)', price: 85500 },
+          { id: 'n9-19', name: '40GB (30 ວັນ)', price: 85500 },
+          { id: 'n9-20', name: '40GB (30 ວັນ - Esport)', price: 90000 },
+          { id: 'n9-21', name: '55GB (30 ວັນ)', price: 108000 },
+          { id: 'n9-22', name: '45GB (30 ວັນ - Bundle data & game MLBB)', price: 108000 },
+          { id: 'n9-23', name: '55GB (30 ວັນ - Esport)', price: 112500 },
+          { id: 'n9-24', name: '45GB (90 ວັນ)', price: 121500 },
+          { id: 'n9-25', name: '60GB (30 ວັນ)', price: 135000 },
+          { id: 'n9-26', name: '70GB (30 ວັນ)', price: 135000 },
+          { id: 'n9-27', name: '60GB (30 ວັນ - Bundle data & Office 365)', price: 135000 },
+          { id: 'n9-28', name: '60GB (90 ວັນ - 20GB/30 ວັນ)', price: 145800 },
+          { id: 'n9-29', name: '90GB (30 ວັນ)', price: 180000 },
+          { id: 'n9-30', name: '90GB (90 ວັນ)', price: 182250 },
+          { id: 'n9-31', name: '90GB (180 ວັນ)', price: 229500 },
+          { id: 'n9-32', name: '120GB (90 ວັນ)', price: 230850 },
+          { id: 'n9-33', name: '140GB (30 ວັນ)', price: 270000 },
+          { id: 'n9-34', name: '120GB (180 ວັນ)', price: 275400 },
+          { id: 'n9-35', name: '165GB (90 ວັນ)', price: 291600 },
+          { id: 'n9-36', name: '180GB (180 ວັນ)', price: 344250 },
+        ],
+      },
+      {
+        id: 'g-net-5',
+        filterKey: 'ເນັດ ຫຼັກ 5',
+        title: '4. ແພັກເກດອິນເຕີເນັດ ຫຼັກ 5 (Lao Telecom)',
+        subtitle: 'LAO TELECOM DATA PACKAGES',
+        isGame: false,
+        items: [
+          { id: 'n5-1', name: '25MB (1 ວັນ - ເບີເຕີມເງິນ)', price: 1098 },
+          { id: 'n5-2', name: '4.7GB (6 ວັນ - ແພັກເກດພິເສດ)', price: 9516 },
+          { id: 'n5-3', name: '250MB (30 ວັນ - ເບີເຕີມເງິນ)', price: 9516 },
+          { id: 'n5-4', name: '3GB (5 ວັນ - ເບີເຕີມເງິນ)', price: 9516 },
+          { id: 'n5-5', name: '10GB (ຕໍ່ອາຍຸອັດຕະໂນມັດ)', price: 9516 },
+          { id: 'n5-6', name: '3GB (5 ວັນ - E-Sport VIP)', price: 9516 },
+          { id: 'n5-7', name: '4.5GB (3 ວັນ - ເບີເຕີມເງິນ)', price: 9516 },
+          { id: 'n5-8', name: '3GB (5 ວັນ - ຟຣີ FB, YT, TikTok)', price: 19032 },
+          { id: 'n5-9', name: '10GB (10 ວັນ - ເນັດ + ໂທ 300 ກີບ/ນາທີ VIP)', price: 23790 },
+          { id: 'n5-10', name: '10GB (10 ວັນ - ຟຣີ FB, YT, TikTok)', price: 33306 },
+          { id: 'n5-11', name: '15GB (30 ວັນ - ເນັດ + ໂທ 300 ກີບ/ນາທີ VIP)', price: 38064 },
+          { id: 'n5-12', name: '15GB (15 ວັນ - E-Sport VIP)', price: 47580 },
+          { id: 'n5-13', name: '15GB (20 ວັນ - ຟຣີ FB, YT, TikTok)', price: 61854 },
+          { id: 'n5-14', name: '25GB (30 ວັນ - Non-Stop)', price: 61854 },
+          { id: 'n5-15', name: '35GB (30 ວັນ - ເນັດ + ໂທ 300 ກີບ/ນາທີ VIP)', price: 80886 },
+          { id: 'n5-16', name: '30GB (30 ວັນ - ຟຣີ FB, YT, TikTok)', price: 95160 },
+          { id: 'n5-17', name: '30GB + Free Social (30 ວັນ - ຕໍ່ອາຍຸອັດຕະໂນມັດ)', price: 95160 },
+          { id: 'n5-18', name: '45GB (30 ວັນ - ຕໍ່ອາຍຸອັດຕະໂນມັດ)', price: 95160 },
+          { id: 'n5-19', name: '30GB (30 ວັນ - E-Sport VIP)', price: 95160 },
+          { id: 'n5-20', name: '100GB (30 ວັນ - ແພັກເກດພິເສດ VIP)', price: 95160 },
+          { id: 'n5-21', name: '30GB (30 ວັນ - ພຣີມຽມ 4G/5G + ໂຣມມິງ)', price: 95160 },
+          { id: 'n5-22', name: '45GB (30 ວັນ - Non-Stop)', price: 95160 },
+          { id: 'n5-23', name: '70GB (30 ວັນ - ຕໍ່ອາຍຸອັດຕະໂນມັດ)', price: 142740 },
+          { id: 'n5-24', name: '70GB (30 ວັນ - ພຣີມຽມ 4G/5G + ໂຣມມິງ)', price: 142740 },
+          { id: 'n5-25', name: '70GB (30 ວັນ - Non-Stop)', price: 142740 },
+          { id: 'n5-26', name: '95GB + Free Social (30 ວັນ - ຕໍ່ອາຍຸອັດຕະໂນມັດ)', price: 190320 },
+          { id: 'n5-27', name: '95GB (30 ວັນ - Non-Stop)', price: 190320 },
+          { id: 'n5-28', name: '60GB (30 ວັນ - ແພັກເກດອິນເຕີເນັດ)', price: 237900 },
+          { id: 'n5-29', name: '125GB (30 ວັນ - ພຣີມຽມ 4G/5G + ໂຣມມິງ)', price: 237900 },
+          { id: 'n5-30', name: '250GB (30 ວັນ - ພຣີມຽມ 4G/5G + ໂຣມມິງ)', price: 475800 },
+          { id: 'n5-31', name: '180GB (90 ວັນ - ແພັກເກດອິນເຕີເນັດ)', price: 713700 },
+          { id: 'n5-32', name: '360GB (180 ວັນ - ແພັກເກດອິນເຕີເນັດ)', price: 1427400 },
+        ],
+      },
+      {
+        id: 'g-net-7',
+        filterKey: 'ເນັດ ຫຼັກ 7',
+        title: '5. ແພັກເກດອິນເຕີເນັດ ຫຼັກ 7 (Tplus)',
+        subtitle: 'TPLUS DATA PACKAGES',
+        isGame: false,
+        items: [
+          { id: 'n7-1', name: '488MB (1 ຊົ່ວໂມງ - TP PPS PK Non-stop 112)', price: 1125 },
+          { id: 'n7-2', name: '1.2GB (1 ວັນ - TikTok Only)', price: 2500 },
+          { id: 'n7-3', name: '1.4GB (1 ວັນ - TikTok, YouTube only)', price: 3125 },
+          { id: 'n7-4', name: '2.4GB (3 ວັນ - TP PPS PK 101)', price: 4875 },
+          { id: 'n7-5', name: '2GB (1 ວັນ - Tplus Normal Prepaid DL unl)', price: 4875 },
+          { id: 'n7-6', name: '2.4GB (3 ວັນ - TP PPS PK 116)', price: 4875 },
+          { id: 'n7-7', name: '5GB (6 ຊົ່ວໂມງ - Midnight Package)', price: 4875 },
+          { id: 'n7-8', name: '4.8GB (6 ວັນ - TP PPS PK 102)', price: 9750 },
+          { id: 'n7-9', name: '4.8GB (3 ວັນ - TP PPS PK 103)', price: 9750 },
+          { id: 'n7-10', name: '2GB (7 ວັນ - Tplus Normal Prepaid W10)', price: 9750 },
+          { id: 'n7-11', name: '500MB (30 ວັນ - Tplus Normal Prepaid S)', price: 9750 },
+          { id: 'n7-12', name: '4.8GB (6 ວັນ - TP PPS PK 117)', price: 9750 },
+          { id: 'n7-13', name: '10GB (5 ວັນ - TP PPS Promotion 124)', price: 9750 },
+          { id: 'n7-14', name: '3GB (5 ວັນ - TPLUS E-Sport)', price: 9750 },
+          { id: 'n7-15', name: '7.1GB (7 ວັນ - TP PPS PK 114)', price: 14625 },
+          { id: 'n7-16', name: '7GB (5 ວັນ - Free FB, YT, TikTok, WA, WeChat, IG)', price: 19500 },
+          { id: 'n7-17', name: '5GB (4 ວັນ - Tplus Normal Prepaid unl)', price: 19500 },
+          { id: 'n7-18', name: '7GB (7 ວັນ - Free TikTok, YouTube)', price: 19500 },
+          { id: 'n7-19', name: '11.9GB (7 ວັນ - TP PPS PK 25)', price: 24375 },
+          { id: 'n7-20', name: '10GB (3 ວັນ - TP PPS CV1 UL512k)', price: 29250 },
+          { id: 'n7-21', name: '5GB (30 ວັນ - Tplus Normal Prepaid M 2500MB)', price: 48750 },
+          { id: 'n7-22', name: '20GB (15 ວັນ - Free FB, YT, TikTok, WA, WeChat, IG)', price: 53625 },
+          { id: 'n7-23', name: '25GB (30 ວັນ - Free TikTok, YouTube)', price: 63375 },
+          { id: 'n7-24', name: '45GB (30 ວັນ - Free FB, YT, TikTok, WA, WeChat, IG)', price: 97500 },
+        ],
+      },
+      {
+        id: 'g-ff-1',
+        filterKey: 'Free Fire',
+        title: '6. ເກມ Free Fire (ເພັດ & ສະມາຊິກ)',
+        subtitle: 'FREE FIRE DIAMONDS & MEMBERSHIPS',
+        isGame: true,
+        items: [
+          { id: 'ff1-1', name: '33 Diamonds', price: 7827.6 },
+          { id: 'ff1-2', name: '68 Diamonds', price: 15747.6 },
+          { id: 'ff1-3', name: '172 Diamonds', price: 39120 },
+          { id: 'ff1-4', name: '310 Diamonds', price: 70080 },
+          { id: 'ff1-5', name: '517 Diamonds', price: 116666.4 },
+          { id: 'ff1-6', name: '690 Diamonds', price: 157210.8 },
+          { id: 'ff1-7', name: '1,052 Diamonds', price: 232532.4 },
+          { id: 'ff1-8', name: '1,801 Diamonds', price: 386998.8 },
+          { id: 'ff1-9', name: '3,698 Diamonds', price: 772416 },
+          { id: 'ff1-10', name: 'ສະມາຊິກເພັດ ລາຍສັບດາເລັກ (+200 Diamonds)', price: 26040 },
+          { id: 'ff1-11', name: 'ສະມາຊິກເພັດ ລາຍສັບດາ (+450 Diamonds)', price: 52200 },
+          { id: 'ff1-12', name: 'ບູຢ່າພາສ (Booyah Pass)', price: 70080 },
+          { id: 'ff1-13', name: 'ສະມາຊິກເພັດ ລາຍເດືອນ (+2,600 Diamonds)', price: 232532.4 },
+        ],
+      },
+      {
+        id: 'g-ff-2',
+        filterKey: 'Free Fire',
+        title: '7. ເກມ Free Fire (ແພັກເກດເຕີບໂຕ)',
+        subtitle: 'FREE FIRE LEVEL UP PASS',
+        isGame: true,
+        items: [
+          { id: 'ff2-1', name: 'ແພັກເກດເຕີບໂຕ - ເລເວລ 6', price: 6072 },
+          { id: 'ff2-2', name: 'ແພັກເກດເຕີບໂຕ - ເລເວລ 10', price: 15166.2 },
+          { id: 'ff2-3', name: 'ແພັກເກດເຕີບໂຕ - ເລເວລ 15', price: 15166.2 },
+          { id: 'ff2-4', name: 'ແພັກເກດເຕີບໂຕ - ເລເວລ 20', price: 15166.2 },
+          { id: 'ff2-5', name: 'ແພັກເກດເຕີບໂຕ - ເລເວລ 25', price: 15166.2 },
+          { id: 'ff2-6', name: 'ແພັກເກດເຕີບໂຕ - ເລເວລ 30', price: 21250.62 },
+        ],
+      },
+      {
+        id: 'g-mlbb',
+        filterKey: 'MLBB',
+        title: '8. ເກມ Mobile Legends: Bang Bang (MLBB)',
+        subtitle: 'MOBILE LEGENDS DIAMONDS & PASSES',
+        isGame: true,
+        items: [
+          { id: 'ml-1', name: '55 Diamonds', price: 22266 },
+          { id: 'ml-2', name: '86 Diamonds (78+8)', price: 34798.8 },
+          { id: 'ml-3', name: '165 Diamonds (x2 ຄັ້ງແລກ 150+15)', price: 67866 },
+          { id: 'ml-4', name: '172 Diamonds (156+16)', price: 67866 },
+          { id: 'ml-5', name: '257 Diamonds (234+23)', price: 102666 },
+          { id: 'ml-6', name: '275 Diamonds (ໄດ້ບັດຟິລບ)', price: 103999.2 },
+          { id: 'ml-7', name: '312 Diamonds', price: 118800 },
+          { id: 'ml-8', name: '344 Diamonds', price: 138000 },
+          { id: 'ml-9', name: '422 Diamonds', price: 165600 },
+          { id: 'ml-10', name: '706 Diamonds (625+81)', price: 262665.6 },
+          { id: 'ml-11', name: '1,130 Diamonds (ເພັດກັບບັດຟິ)', price: 426000 },
+          { id: 'ml-12', name: '1,412 Diamonds', price: 534000 },
+          { id: 'ml-13', name: '2,195 Diamonds (1860+335)', price: 822000 },
+          { id: 'ml-14', name: '3,698 Diamonds (3099+599)', price: 1386000 },
+          { id: 'ml-15', name: '4,000 Diamonds', price: 1476000 },
+          { id: 'ml-16', name: '5,532 Diamonds (4649+883)', price: 2038800 },
+          { id: 'ml-17', name: '6,044 Diamonds', price: 2184000 },
+          { id: 'ml-18', name: '7,030 Diamonds', price: 2556000 },
+          { id: 'ml-19', name: '9,288 Diamonds (7740+1548)', price: 3468000 },
+          { id: 'ml-20', name: '10,080 Diamonds', price: 3588000 },
+          { id: 'ml-21', name: 'ຄັ້ງແລກ 50+50 Diamonds (x2)', price: 22665.6 },
+          { id: 'ml-22', name: 'ຄັ້ງແລກ 250+250 Diamonds (x2)', price: 102666 },
+          { id: 'ml-23', name: 'ຄັ້ງແລກ 500+500 Diamonds (x2)', price: 210666 },
+          { id: 'ml-24', name: 'Weekly Elite Bundle', price: 20280 },
+          { id: 'ml-25', name: 'Weekly (ຮັບທຸກມື້ ລວມ 220 ເພັດ)', price: 42666 },
+          { id: 'ml-26', name: 'ບັດລາຍອາທິດ x2', price: 88800 },
+          { id: 'ml-27', name: 'Monthly Epic Bundle', price: 105600 },
+          { id: 'ml-28', name: 'ບັດລາຍອາທິດ x3', price: 129600 },
+          { id: 'ml-29', name: 'Passagem do crepúsculo (Twilight Pass)', price: 222666 },
+        ],
+      },
+    ];
+
+    const FILTER_TABS = [
+      'ທັງໝົດ',
+      'ບັດເຕີມເງິນ',
+      'ເນັດ ຫຼັກ 9',
+      'ເນັດ ຫຼັກ 5',
+      'ເນັດ ຫຼັກ 7',
+      'Free Fire',
+      'MLBB',
+    ];
+
+    const QR_CHANNELS = {
+      payment: {
+        title: 'ຮູບສະແກນຄິວອາຊຳລະເງິນ',
+        url: 'https://i.ibb.co/Ps9h8fzr/IMG-20261122-223652.jpg',
+        isDirectImage: true,
+        caption: 'ສະແກນ QR Code ເພື່ອຊຳລະເງິນໃຫ້ຮ້ານ ລາວດີເລີດ',
+        copiedMsg: 'ຄັດລອກລິ້ງຮູບ QR ຊຳລະເງິນແລ້ວ',
+      },
+      whatsapp: {
+        title: 'ຮູບສະແກນວອດແອັບ (WhatsApp)',
+        url: 'https://wa.me/message/C4I2RDW46C3YH1',
+        isDirectImage: false,
+        caption: 'ສະແກນ QR Code ຫຼື ກົດປຸ່ມເພື່ອແຊັດ WhatsApp ລາວດີເລີດ',
+        copiedMsg: 'ຄັດລອກລິ້ງ WhatsApp ແລ້ວ',
+      },
+      messenger: {
+        title: 'ຮູບສະແກນເມເຊັນເຈີ (Messenger)',
+        url: 'https://m.me/61591124842145?hash=bnRgW09-ZPKta3re&source=qr',
+        isDirectImage: false,
+        caption: 'ສະແກນ QR Code ຫຼື ກົດປຸ່ມເພື່ອແຊັດ Messenger ລາວດີເລີດ',
+        copiedMsg: 'ຄັດລອກລິ້ງ Messenger ແລ້ວ',
+      },
+    };
+
+    const appState = {
+      activeFilter: 'ທັງໝົດ',
+      searchQuery: '',
+      cart: [],
+      recipient: '',
+      activeQrTab: 'payment',
+    };
+
+    /**
+     * Format LAK price strictly as a whole integer without digits after the decimal point.
+     */
+    function formatLAK(price) {
+      const whole = Math.floor(Number(price) || 0);
+      return `${whole.toLocaleString('en-US')} ກີບ`;
+    }
+
+    function getMethodBadgeText(isGame) {
+      return isGame ? 'ໃຊ້ໄອດີ(ເຕີມເກມ)' : 'ໃຊ້ເບີໂທ(ເຕີມບັດ,ເຕີມເນັດ)';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message) {
+      try {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'px-4 py-2 rounded-full bg-[#7F1D1D] text-white text-xs font-extrabold shadow-lg border border-red-400/40 transition-opacity duration-300';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 280);
+        }, 2100);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function copyTextFallback(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg || 'ຄັດລອກແລ້ວ');
+      } catch (err) {
+        console.error(err);
+        showToast('ບໍ່ສາມາດຄັດລອກໄດ້');
+      }
+    }
+
+    function renderFilterPills() {
+      const bar = document.getElementById('categoryFilterBar');
+      if (!bar) return;
+      bar.innerHTML = FILTER_TABS.map((tab) => {
+        const isActive = appState.activeFilter === tab;
+        const cls = isActive
+          ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#DC2626] text-white shadow-xs shrink-0 transition cursor-pointer'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-red-50 text-slate-700 border border-red-100 shrink-0 transition cursor-pointer';
+        return `<button type="button" onclick="selectCategory('${escapeHtml(tab)}')" class="${cls}">${escapeHtml(tab)}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(categoryKey) {
+      const normalized = categoryKey || 'ທັງໝົດ';
+      appState.activeFilter = normalized;
+      renderFilterPills();
+      if (normalized === 'ທັງໝົດ' && !appState.searchQuery) {
+        closeMenuPackagesModal();
+        renderCatalog();
+      } else {
+        openMenuPackagesModal(normalized);
+      }
+    }
+
+    function openMenuPackages(categoryKey) {
+      appState.activeFilter = categoryKey || 'ທັງໝົດ';
+      renderFilterPills();
+      openMenuPackagesModal(appState.activeFilter);
+    }
+
+    function openMenuPackagesModal(categoryKey) {
+      const targetFilter = categoryKey || 'ທັງໝົດ';
+      const titleEl = document.getElementById('menuModalTitle');
+      const badgeEl = document.getElementById('menuModalBadge');
+      const bodyEl = document.getElementById('menuModalBody');
+      const countEl = document.getElementById('menuModalCount');
+      const modalEl = document.getElementById('menuPackagesModal');
+
+      if (!bodyEl || !modalEl) return;
+
+      let totalCount = 0;
+      let html = '';
+
+      CATALOG_GROUPS.forEach((group) => {
+        if (targetFilter !== 'ທັງໝົດ' && group.filterKey !== targetFilter) {
+          return;
+        }
+
+        const filteredItems = group.items.filter((item) => {
+          if (!appState.searchQuery) return true;
+          const haystack = `${group.title} ${group.subtitle} ${group.filterKey} ${item.name} ${Math.floor(item.price)}`.toLowerCase();
+          return haystack.includes(appState.searchQuery);
+        });
+
+        if (filteredItems.length === 0) return;
+        totalCount += filteredItems.length;
+
+        const methodBadge = getMethodBadgeText(group.isGame);
+        const badgeStyle = group.isGame
+          ? 'bg-red-50 text-[#B91C1C] border border-red-200'
+          : 'bg-amber-50 text-amber-900 border border-amber-200';
+
+        const rowsHtml = filteredItems
+          .map(
+            (item) => `
+            <div class="store-card rounded-2xl p-3 flex items-center justify-between gap-3">
+              <div class="min-w-0 space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeStyle}">
+                  ${escapeHtml(methodBadge)}
+                </span>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
+                  ${escapeHtml(item.name)}
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs sm:text-sm font-black text-[#DC2626]">
+                  ${formatLAK(item.price)}
+                </span>
+                <button
+                  type="button"
+                  onclick="addToCart('${escapeHtml(group.id)}', '${escapeHtml(item.id)}')"
+                  class="px-3 py-2 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#991B1B] hover:opacity-95 text-white text-xs font-extrabold shadow-2xs transition cursor-pointer"
+                >
+                  + ເພີ່ມ
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        html += `
+          <div class="space-y-2">
+            <div class="border-l-4 border-[#DC2626] pl-2.5">
+              <h4 class="text-sm font-black text-slate-900 leading-tight">${escapeHtml(group.title)}</h4>
+              <span class="block text-[10px] font-extrabold tracking-wider text-[#DC2626] uppercase">${escapeHtml(group.subtitle)}</span>
+            </div>
+            <div class="space-y-2">
+              ${rowsHtml}
+            </div>
+          </div>
+        `;
+      });
+
+      if (titleEl) {
+        titleEl.textContent = targetFilter === 'ທັງໝົດ' ? 'ແພັກເກດທັງໝົດ — ລາວດີເລີດ' : targetFilter;
+      }
+      if (badgeEl) {
+        const sampleGroup = CATALOG_GROUPS.find((g) => targetFilter === 'ທັງໝົດ' || g.filterKey === targetFilter);
+        badgeEl.textContent = sampleGroup ? getMethodBadgeText(sampleGroup.isGame) : 'ແພັກເກດ';
+      }
+      if (countEl) {
+        countEl.textContent = `${totalCount} ລາຍການ`;
+      }
+
+      bodyEl.innerHTML =
+        html ||
+        `<div class="bg-white rounded-2xl p-6 text-center border border-red-100 text-xs font-bold text-slate-500">ບໍ່ພົບລາຍການໃນໝວດນີ້</div>`;
+
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+    }
+
+    function closeMenuPackagesModal() {
+      const modalEl = document.getElementById('menuPackagesModal');
+      if (modalEl) {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+      }
+    }
+
+    function handleSearch(raw) {
+      appState.searchQuery = (raw || '').trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', appState.searchQuery.length === 0);
+      }
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      handleSearch('');
+    }
+
+    function resetAllFilters() {
+      appState.activeFilter = 'ທັງໝົດ';
+      clearSearch();
+      closeMenuPackagesModal();
+      renderFilterPills();
+      renderCatalog();
+    }
+
+    /**
+     * Keep main-page inline packages hidden by default; only show search results when searching.
+     */
+    function renderCatalog() {
+      const container = document.getElementById('catalogContainer');
+      const emptyState = document.getElementById('emptySearchState');
+      if (!container) return;
+
+      if (!appState.searchQuery) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        if (emptyState) emptyState.classList.add('hidden');
+        return;
+      }
+
+      let totalMatches = 0;
+      let html = '';
+
+      CATALOG_GROUPS.forEach((group) => {
+        if (appState.activeFilter !== 'ທັງໝົດ' && group.filterKey !== appState.activeFilter) {
+          return;
+        }
+
+        const filteredItems = group.items.filter((item) => {
+          const haystack = `${group.title} ${group.subtitle} ${group.filterKey} ${item.name} ${Math.floor(item.price)}`.toLowerCase();
+          return haystack.includes(appState.searchQuery);
+        });
+
+        if (filteredItems.length === 0) return;
+        totalMatches += filteredItems.length;
+
+        const methodBadge = getMethodBadgeText(group.isGame);
+        const badgeStyle = group.isGame
+          ? 'bg-red-50 text-[#B91C1C] border border-red-200'
+          : 'bg-amber-50 text-amber-900 border border-amber-200';
+
+        const cardsHtml = filteredItems
+          .map(
+            (item) => `
+            <div class="store-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0 space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeStyle}">
+                  ${escapeHtml(methodBadge)}
+                </span>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
+                  ${escapeHtml(item.name)}
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="text-xs sm:text-sm font-black text-[#DC2626]">
+                  ${formatLAK(item.price)}
+                </span>
+                <button
+                  type="button"
+                  onclick="addToCart('${escapeHtml(group.id)}', '${escapeHtml(item.id)}')"
+                  class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#991B1B] hover:opacity-95 text-white text-xs font-extrabold shadow-2xs transition cursor-pointer"
+                >
+                  + ເພີ່ມ
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        html += `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="border-l-4 border-[#DC2626] pl-2.5">
+                <h3 class="text-sm sm:text-base font-black text-slate-900 leading-tight">
+                  ${escapeHtml(group.title)}
+                </h3>
+                <span class="block text-[10px] font-extrabold tracking-wider text-[#DC2626] uppercase">
+                  ${escapeHtml(group.subtitle)}
+                </span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white border border-red-100 text-[11px] font-extrabold text-[#B91C1C]">
+                ${filteredItems.length} ລາຍການ
+              </span>
+            </div>
+            <div class="space-y-2">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      container.classList.toggle('hidden', totalMatches === 0);
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', totalMatches > 0);
+      }
+    }
+
+    /**
+     * Bottom Navigation Bar Tab Routing.
+     */
+    function navigateBottomTab(tab) {
+      document.querySelectorAll('.bnav-item').forEach((btn) => {
+        btn.classList.remove('text-[#DC2626]', 'font-extrabold');
+        btn.classList.add('text-slate-500', 'font-bold');
+      });
+
+      const activeBtn = document.getElementById(`bnav-${tab}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-500', 'font-bold');
+        activeBtn.classList.add('text-[#DC2626]', 'font-extrabold');
+      }
+
+      if (tab === 'home') {
+        appState.activeFilter = 'ທັງໝົດ';
+        closeMenuPackagesModal();
+        renderFilterPills();
+        renderCatalog();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (tab === 'games') {
+        openMenuPackages('Free Fire');
+      } else if (tab === 'telco') {
+        openMenuPackages('ບັດເຕີມເງິນ');
+      } else if (tab === 'contact') {
+        openQrModal('whatsapp');
+      }
+    }
+
+    /**
+     * Shopping Cart Logic.
+     */
+    function addToCart(groupId, itemId) {
+      const group = CATALOG_GROUPS.find((g) => g.id === groupId);
+      if (!group) return;
+      const item = group.items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      const existing = appState.cart.find((c) => c.groupId === groupId && c.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        appState.cart.push({
+          groupId: group.id,
+          groupTitle: group.title,
+          isGame: group.isGame,
+          id: item.id,
+          name: item.name,
+          price: Math.floor(Number(item.price) || 0),
+          qty: 1,
+        });
+      }
+
+      renderCart();
+      showToast(`ເພີ່ມ "${item.name}" ໃສ່ກະຕ່າແລ້ວ`);
+    }
+
+    function changeCartQty(idx, delta) {
+      const item = appState.cart[idx];
+      if (!item) return;
+      const next = item.qty + delta;
+      if (next <= 0) {
+        appState.cart.splice(idx, 1);
+      } else {
+        item.qty = next;
+      }
+      renderCart();
+    }
+
+    function removeCartItem(idx) {
+      appState.cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function clearCart() {
+      appState.cart = [];
+      renderCart();
+      showToast('ລ້າງກະຕ່າແລ້ວ');
+    }
+
+    function handleRecipientInput(val) {
+      appState.recipient = val || '';
+      const total = appState.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const summaryEl = document.getElementById('orderSummaryTextarea');
+      if (summaryEl) {
+        summaryEl.value = buildLaoSummary(total);
+      }
+    }
+
+    function getRecipientMeta() {
+      const hasGame = appState.cart.some((c) => c.isGame);
+      const hasTelco = appState.cart.some((c) => !c.isGame);
+
+      if (hasGame && hasTelco) {
+        return {
+          label: 'ໃຊ້ໄອດີ(ເຕີມເກມ) & ໃຊ້ເບີໂທ(ເຕີມບັດ,ເຕີມເນັດ)',
+          badge: 'ໄອດີ + ເບີໂທ',
+          placeholder: 'ປ້ອນໄອດີເກມ (UID) ແລະ ເບີໂທລະສັບ...',
+          summaryKey: 'ໄອດີເກມ & ເບີໂທ',
+        };
+      }
+      if (hasGame) {
+        return {
+          label: 'ໃຊ້ໄອດີ(ເຕີມເກມ)',
+          badge: 'ໃຊ້ໄອດີ(ເຕີມເກມ)',
+          placeholder: 'ປ້ອນໄອດີເກມ (Player UID / Server ID)...',
+          summaryKey: 'ໃຊ້ໄອດີ(ເຕີມເກມ)',
+        };
+      }
+      if (hasTelco) {
+        return {
+          label: 'ໃຊ້ເບີໂທ(ເຕີມບັດ,ເຕີມເນັດ)',
+          badge: 'ໃຊ້ເບີໂທ',
+          placeholder: 'ປ້ອນເບີໂທລະສັບ (020 / 030)...',
+          summaryKey: 'ໃຊ້ເບີໂທ(ເຕີມບັດ,ເຕີມເນັດ)',
+        };
+      }
+      return {
+        label: 'ໃຊ້ເບີໂທ(ເຕີມບັດ,ເຕີມເນັດ) / ໃຊ້ໄອດີ(ເຕີມເກມ)',
+        badge: 'ຂໍ້ມູນຜູ້ຮັບ',
+        placeholder: 'ປ້ອນໄອດີເກມ (UID) ຫຼື ເບີໂທລະສັບ...',
+        summaryKey: 'ຂໍ້ມູນຜູ້ຮັບ',
+      };
+    }
+
+    function buildLaoSummary(total) {
+      const meta = getRecipientMeta();
+      const recipientText = (appState.recipient || '').trim() || 'ຍັງບໍ່ໄດ້ລະບຸ';
+
+      if (appState.cart.length === 0) {
+        return `ລາວດີເລີດ (Lao De Lert)\n${meta.summaryKey}: ${recipientText}\nຍັງບໍ່ມີລາຍການໃນກະຕ່າ`;
+      }
+
+      const lines = appState.cart.map((c, idx) => {
+        const tag = getMethodBadgeText(c.isGame);
+        return `${idx + 1}. [${tag}] ${c.name} x${c.qty} = ${formatLAK(c.price * c.qty)}`;
+      });
+
+      return [
+        'ລາວດີເລີດ (Lao De Lert) — ລາຍການສັ່ງຊື້',
+        `${meta.summaryKey}: ${recipientText}`,
+        '-----------------------------------',
+        ...lines,
+        '-----------------------------------',
+        `ຍອດລວມທັງໝົດ: ${formatLAK(total)}`,
+        'QR ຊຳລະເງິນ: https://i.ibb.co/Ps9h8fzr/IMG-20261122-223652.jpg',
+        'WhatsApp: https://wa.me/message/C4I2RDW46C3YH1',
+        'Messenger: https://m.me/61591124842145?hash=bnRgW09-ZPKta3re&source=qr',
+      ].join('\n');
+    }
+
+    function renderCart() {
+      const totalQty = appState.cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = appState.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const headerBadge = document.getElementById('headerCartBadge');
+      if (headerBadge) headerBadge.textContent = String(totalQty);
+
+      const totalVal = document.getElementById('cartTotalValue');
+      if (totalVal) totalVal.textContent = formatLAK(totalAmount);
+
+      const meta = getRecipientMeta();
+      const labelEl = document.getElementById('recipientFieldLabel');
+      const badgeEl = document.getElementById('recipientFieldBadge');
+      const inputEl = document.getElementById('recipientInput');
+
+      if (labelEl) labelEl.textContent = meta.label;
+      if (badgeEl) badgeEl.textContent = meta.badge;
+      if (inputEl) inputEl.placeholder = meta.placeholder;
+
+      const listEl = document.getElementById('cartItemsList');
+      if (listEl) {
+        if (appState.cart.length === 0) {
+          listEl.innerHTML = `
+            <div class="bg-white rounded-2xl p-8 text-center border border-red-100 space-y-1">
+              <p class="text-sm font-black text-slate-800">ກະຕ່າຍັງວ່າງຢູ່</p>
+              <p class="text-xs text-slate-400">ກົດ "+ ເພີ່ມ" ໃນລາຍການສິນຄ້າເພື່ອເລືອກຊື້</p>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = appState.cart
+            .map(
+              (c, idx) => `
+              <div class="bg-white rounded-2xl p-3.5 border border-red-100 shadow-2xs space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+                      c.isGame ? 'bg-red-50 text-[#B91C1C]' : 'bg-amber-50 text-amber-900'
+                    }">
+                      ${escapeHtml(getMethodBadgeText(c.isGame))}
+                    </span>
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">${escapeHtml(c.name)}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="removeCartItem(${idx})"
+                    class="text-xs font-bold text-slate-400 hover:text-[#DC2626] px-1 cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="inline-flex items-center gap-1.5 bg-red-50 rounded-lg p-1 border border-red-100">
+                    <button
+                      type="button"
+                      onclick="changeCartQty(${idx}, -1)"
+                      class="w-6 h-6 rounded bg-white text-slate-800 font-black text-xs border border-red-100 cursor-pointer"
+                    >
+                      -
+                    </button>
+                    <span class="px-2 text-xs font-black">${c.qty}</span>
+                    <button
+                      type="button"
+                      onclick="changeCartQty(${idx}, 1)"
+                      class="w-6 h-6 rounded bg-[#DC2626] text-white font-black text-xs cursor-pointer"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <span class="text-xs sm:text-sm font-black text-[#DC2626]">${formatLAK(c.price * c.qty)}</span>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+      }
+
+      const summaryEl = document.getElementById('orderSummaryTextarea');
+      if (summaryEl) summaryEl.value = buildLaoSummary(totalAmount);
+    }
+
+    function copyOrderSummary() {
+      const box = document.getElementById('orderSummaryTextarea');
+      if (!box) return;
+      copyTextFallback(box.value, 'ຄັດລອກລາຍການສັ່ງຊື້ແລ້ວ');
+    }
+
+    function openCart() {
+      document.getElementById('cartOverlay')?.classList.remove('hidden');
+      document.getElementById('cartDrawer')?.classList.remove('translate-x-full');
+    }
+
+    function closeCart() {
+      document.getElementById('cartOverlay')?.classList.add('hidden');
+      document.getElementById('cartDrawer')?.classList.add('translate-x-full');
+    }
+
+    /**
+     * Scannable QR Code Modal Controls.
+     */
+    function openQrModal(tab) {
+      switchQrTab(tab || 'payment');
+      const totalAmount = appState.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const banner = document.getElementById('qrModalAmountBanner');
+      const amountText = document.getElementById('qrModalAmountText');
+
+      if (banner && amountText) {
+        if (totalAmount > 0) {
+          amountText.textContent = formatLAK(totalAmount);
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      const modal = document.getElementById('qrModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function switchQrTab(tab) {
+      const key = QR_CHANNELS[tab] ? tab : 'payment';
+      appState.activeQrTab = key;
+      const cfg = QR_CHANNELS[key];
+
+      const heading = document.getElementById('qrModalHeading');
+      const extBtn = document.getElementById('qrModalExternalBtn');
+      const bodyEl = document.getElementById('qrModalBody');
+
+      if (heading) heading.textContent = cfg.title;
+      if (extBtn) extBtn.href = cfg.url;
+
+      ['payment', 'whatsapp', 'messenger'].forEach((k) => {
+        const btn = document.getElementById(`qrTab-${k}`);
+        if (!btn) return;
+        btn.className =
+          k === key
+            ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-[#DC2626] text-white shadow-2xs transition cursor-pointer'
+            : 'py-2 px-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      });
+
+      if (!bodyEl) return;
+
+      if (cfg.isDirectImage) {
+        bodyEl.innerHTML = `
+          <div class="p-2 rounded-2xl bg-white border-2 border-[#DC2626] shadow-xs">
+            <img
+              src="${escapeHtml(cfg.url)}"
+              alt="${escapeHtml(cfg.title)}"
+              onerror="this.onerror=null;this.src='https://placehold.co/260x260/991b1b/ffffff?text=QR+Payment';"
+              class="w-56 h-56 object-contain rounded-xl"
+            />
+          </div>
+          <p class="text-xs font-bold text-slate-600">${escapeHtml(cfg.caption)}</p>
+        `;
+      } else {
+        const generatedQr = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(cfg.url)}`;
+        bodyEl.innerHTML = `
+          <div class="p-2 rounded-2xl bg-white border-2 border-red-200 shadow-xs">
+            <img
+              src="${escapeHtml(generatedQr)}"
+              alt="${escapeHtml(cfg.title)}"
+              onerror="this.onerror=null;this.src='https://placehold.co/240x240/dc2626/ffffff?text=${encodeURIComponent(cfg.title)}';"
+              class="w-52 h-52 object-contain rounded-xl"
+            />
+          </div>
+          <p class="text-xs font-bold text-slate-600">${escapeHtml(cfg.caption)}</p>
+          <a href="${escapeHtml(cfg.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold text-[#DC2626] break-all hover:underline">
+            ${escapeHtml(cfg.url)}
+          </a>
+        `;
+      }
+    }
+
+    function copyQrModalLink() {
+      const cfg = QR_CHANNELS[appState.activeQrTab] || QR_CHANNELS.payment;
+      copyTextFallback(cfg.url, cfg.copiedMsg);
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qrModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFilterPills();
+      renderCatalog();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
+```
